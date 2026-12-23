@@ -11,7 +11,7 @@ import '@/styles/global.css';
 import jost800 from '@fontsource/jost/files/jost-latin-800-normal.woff2?url';
 import barlow400 from '@fontsource/barlow/files/barlow-latin-400-normal.woff2?url';
 
-import { empresa, horario } from '@/data/empresa';
+import { empresa, horarios } from '@/data/empresa';
 import { analytics } from '@/data/analytics';
 import CookieBanner from '@/components/CookieBanner.astro';
 
@@ -54,14 +54,18 @@ const jsonLd = {
     longitude: empresa.endereco.lng,
   },
   areaServed: { '@type': 'City', name: 'Fortaleza' },
-  openingHoursSpecification: Object.entries(horario)
-    .filter(([, t]) => t)
-    .map(([d, t]) => ({
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: `https://schema.org/${diasSchema[Number(d)]}`,
-      opens: t!.abre,
-      closes: t!.fecha,
-    })),
+  openingHoursSpecification: horarios.flatMap((h) =>
+    Object.entries(h.turnos)
+      .filter(([, t]) => t)
+      .map(([d, t]) => ({
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: `https://schema.org/${diasSchema[Number(d)]}`,
+        opens: t!.abre,
+        closes: t!.fecha,
+        validFrom: h.validoDe,
+        validThrough: h.validoAte,
+      })),
+  ),
   sameAs: [empresa.links.instagram, empresa.links.googlePerfil],
   contactPoint: [
     {
