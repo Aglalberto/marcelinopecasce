@@ -55,52 +55,17 @@ export const empresa = {
  * Horas em formato 24h, fuso America/Fortaleza.
  */
 export type Turno = { abre: string; fecha: string };
-export type Horario = {
-  titulo: string;
-  /** Datas AAAA-MM-DD em que o horário vale, usadas nos dados estruturados. */
-  validoDe?: string;
-  validoAte?: string;
-  turnos: Record<number, Turno | null>;
-  resumo: { dias: string; horas: string }[];
+export const horario: Record<number, Turno | null> = {
+  0: null,
+  1: null,
+  2: { abre: '07:30', fecha: '17:00' },
+  3: { abre: '07:30', fecha: '17:00' },
+  4: { abre: '07:30', fecha: '17:00' },
+  5: { abre: '07:30', fecha: '17:00' },
+  6: { abre: '07:30', fecha: '17:00' },
 };
 
-/** Horário oficial, válido a partir de janeiro de 2027. */
-export const horario: Horario = {
-  titulo: 'A partir de janeiro de 2027',
-  validoDe: '2027-01-01',
-  turnos: {
-    0: null,
-    1: null,
-    2: { abre: '07:30', fecha: '17:00' },
-    3: { abre: '07:30', fecha: '17:00' },
-    4: { abre: '07:30', fecha: '17:00' },
-    5: { abre: '07:30', fecha: '17:00' },
-    6: { abre: '07:30', fecha: '17:00' },
-  },
-  resumo: [
-    { dias: 'Terça a sábado', horas: '7h30 às 17h' },
-    { dias: 'Domingo e segunda', horas: 'Fechado' },
-  ],
-};
-
-/** Horário que vale até o fim de dezembro de 2026. Pode ser removido depois disso. */
-export const horarioAnterior: Horario = {
-  titulo: 'Até 31 de dezembro de 2026',
-  validoAte: '2026-12-31',
-  turnos: {
-    0: null,
-    1: { abre: '08:00', fecha: '17:00' },
-    2: { abre: '08:00', fecha: '17:00' },
-    3: { abre: '08:00', fecha: '17:00' },
-    4: { abre: '08:00', fecha: '17:00' },
-    5: { abre: '08:00', fecha: '17:00' },
-    6: { abre: '08:00', fecha: '12:00' },
-  },
-  resumo: [
-    { dias: 'Segunda a sexta', horas: '8h às 17h' },
-    { dias: 'Sábado', horas: '8h às 12h' },
-    { dias: 'Domingo', horas: 'Fechado' },
-  ],
-};
-
-export const horarios = [horario, horarioAnterior];
+export const horarioResumo = [
+  { dias: 'Terça a sábado', horas: '7h30 às 17h' },
+  { dias: 'Domingo e segunda', horas: 'Fechado' },
+];

@@ -4,7 +4,8 @@ import Stripes from './ui/Stripes.astro';
 import Icon from './ui/Icon.astro';
 import Button from './ui/Button.astro';
 import MapaFachada from './MapaFachada.astro';
-import { empresa, horarios } from '@/data/empresa';
+import { empresa, horarioResumo } from '@/data/empresa';
+
 ---
 
 <Section id="contato" labelledby="contato-titulo">
@@ -58,19 +59,17 @@ import { empresa, horarios } from '@/data/empresa';
             <Icon name="relogio" size={22} /> Horário
           </dt>
           <dd>
-            {horarios.map((horario) => (
-              <table class="contato__horario">
-                <caption>{horario.titulo}</caption>
-                <tbody>
-                  {horario.resumo.map((h) => (
-                    <tr>
-                      <th scope="row">{h.dias}</th>
-                      <td>{h.horas}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            ))}
+            <table class="contato__horario">
+              <caption class="visually-hidden">Horário de funcionamento</caption>
+              <tbody>
+                {horarioResumo.map((h) => (
+                  <tr>
+                    <th scope="row">{h.dias}</th>
+                    <td>{h.horas}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </dd>
         </div>
 
@@ -118,6 +117,7 @@ import { empresa, horarios } from '@/data/empresa';
     <MapaFachada />
   </div>
 </Section>
+
 
 <style>
   .contato {
@@ -171,13 +171,6 @@ import { empresa, horarios } from '@/data/empresa';
   }
   .contato__horario {
     border-collapse: collapse;
-  }
-  .contato__horario + .contato__horario {
-    margin-top: 1rem;
-  }
-  .contato__horario caption {
-    text-align: left;
-    font-weight: 600;
   }
   .contato__horario th,
   .contato__horario td {
